@@ -1,0 +1,211 @@
+/* 🌈 =========================
+   SISTEMA DE DESIGN
+   ========================= */
+
+:root {
+  /* 🎨 Paleta de cores (8 cores obrigatórias) */
+  --cor-primaria: #1e88e5;
+  --cor-secundaria: #42a5f5;
+  --cor-neutra-clara: #f5f5f5;
+  --cor-neutra-media: #cccccc;
+  --cor-neutra-escura: #333333;
+  --cor-sucesso: #4caf50;
+  --cor-erro: #e53935;
+  --cor-aviso: #ffb300;
+
+  /* ✍️ Tipografia */
+  --fonte-principal: "Poppins", sans-serif;
+
+  /* 📏 Espaçamento modular */
+  --esp-1: 8px;
+  --esp-2: 16px;
+  --esp-3: 24px;
+  --esp-4: 32px;
+  --esp-5: 48px;
+  --esp-6: 64px;
+}
+
+/* =========================
+   ESTILOS GERAIS
+   ========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--fonte-principal);
+  background-color: var(--cor-neutra-clara);
+  color: var(--cor-neutra-escura);
+  line-height: 1.6;
+}
+
+header {
+  background: var(--cor-primaria);
+  color: white;
+  padding: var(--esp-2);
+  text-align: center;
+}
+
+header img {
+  height: 60px;
+}
+
+nav {
+  background: var(--cor-secundaria);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: var(--esp-2);
+  transition: background 0.3s;
+}
+
+nav a:hover {
+  background: var(--cor-primaria);
+}
+
+main {
+  padding: var(--esp-3);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* =========================
+   LAYOUTS (GRID & FLEX)
+   ========================= */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--esp-3);
+}
+
+.card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: var(--esp-3);
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* =========================
+   FORMULÁRIOS E BOTÕES
+   ========================= */
+
+form {
+  background: white;
+  padding: var(--esp-3);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  max-width: 600px;
+  margin: var(--esp-4) auto;
+}
+
+input, select {
+  width: 100%;
+  padding: var(--esp-2);
+  margin-bottom: var(--esp-2);
+  border: 1px solid var(--cor-neutra-media);
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+button {
+  background: var(--cor-primaria);
+  color: white;
+  border: none;
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: var(--cor-secundaria);
+}
+
+/* =========================
+   COMPONENTES DE INTERFACE
+   ========================= */
+
+.badge {
+  display: inline-block;
+  background: var(--cor-aviso);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  margin: 2px;
+}
+
+.alert {
+  background: var(--cor-erro);
+  color: white;
+  padding: var(--esp-2);
+  border-radius: 4px;
+  margin-bottom: var(--esp-2);
+}
+
+/* =========================
+   NAVEGAÇÃO RESPONSIVA
+   ========================= */
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  background: var(--cor-secundaria);
+}
+
+.menu a {
+  color: white;
+  padding: var(--esp-2);
+  text-decoration: none;
+}
+
+.menu-toggle {
+  display: none;
+  background: var(--cor-primaria);
+  color: white;
+  border: none;
+  padding: var(--esp-2);
+  font-size: 1rem;
+}
+
+/* =========================
+   RESPONSIVIDADE (5 breakpoints)
+   ========================= */
+
+@media (max-width: 1024px) {
+  body { font-size: 15px; }
+}
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+}
+
+@media (max-width: 768px) {
+  nav { flex-direction: column; }
+}
+
+@media (max-width: 600px) {
+  .menu a { display: block; text-align: center; }
+}
+
+@media (max-width: 480px) {
+  header img { height: 40px; }
+  .menu-toggle { display: block; }
+}
